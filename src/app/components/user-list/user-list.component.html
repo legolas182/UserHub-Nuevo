@@ -1,0 +1,66 @@
+<div class="container">
+  <h1 class="text-center my-4">UserHub</h1>
+  
+  <!-- Campo de búsqueda -->
+  <div class="row mb-4">
+    <div class="col-md-6 mx-auto">
+      <input 
+        type="text" 
+        class="form-control" 
+        [(ngModel)]="searchText" 
+        placeholder="Buscar por ciudad o nombre...">
+    </div>
+  </div>
+
+  <!-- Mensaje de carga -->
+  @if (loading) {
+    <div class="text-center my-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Cargando...</span>
+      </div>
+      <p class="mt-2">Cargando usuarios...</p>
+    </div>
+  }
+
+  <!-- Mensaje de error -->
+  @if (error && !loading) {
+    <div class="alert alert-danger text-center">
+      {{ error }}
+    </div>
+  }
+
+  <!-- Lista de usuarios -->
+  @if (!loading && !error) {
+    <div class="row">
+      @for (user of users | filterUsers: searchText; track user.id) {
+        <div class="col-md-4 mb-3">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">{{ user.name | capitalizeName }}</h5>
+              <p class="card-text">
+                <strong>Email:</strong> {{ user.email }}<br>
+                <strong>Ciudad:</strong> {{ user.address.city }}<br>
+                <strong>Teléfono:</strong> {{ user.phone }}<br>
+                <strong>Empresa:</strong> {{ user.company.name }}
+              </p>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Mensaje cuando no hay resultados -->
+  @if (!loading && !error && (users | filterUsers: searchText).length === 0 && users.length > 0) {
+    <div class="alert alert-info text-center">
+      No se encontraron usuarios que coincidan con "{{ searchText }}"
+    </div>
+  }
+
+  <!-- Mensaje cuando no hay usuarios -->
+  @if (!loading && !error && users.length === 0) {
+    <div class="alert alert-warning text-center">
+      No hay usuarios disponibles.
+    </div>
+  }
+</div>

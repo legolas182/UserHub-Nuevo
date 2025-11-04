@@ -1,0 +1,15 @@
+.card {
+  box-shadow: 0 2px 4px rgba(13, 169, 241, 0.1);
+  transition: transform 0.2s;
+  border: 2px solid #9ebfe0;
+}
+
+.card:hover {
+  transform: translateY(font-weight);
+  box-shadow: 0 4px 8px rgba(33, 34, 34, 0.15);
+}
+
+.card-title {
+  color: #197381;
+  font-weight: 600;
+}
